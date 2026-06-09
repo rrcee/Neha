@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Neha</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neha R Shameesh — Dancer · Artist · Chef</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Deep Dreamscape Palette */
+      --purple-base: #231530;
+      --purple-mid: #432854;
+      --pink-baby: #F2C4D3;
+      --beige: #F4EFE6;
+      --beige-muted: rgba(244, 239, 230, 0.75);
+      
+      /* Structural Elements */
+      --glass-panel: rgba(20, 12, 30, 0.4);
+      --glass-border: rgba(244, 239, 230, 0.12);
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: var(--purple-base);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--beige-muted);
+    }
+
+    /* TYPOGRAPHY */
+    .t-hero {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      letter-spacing: -0.01em;
+      color: var(--beige);
+      line-height: 1.1;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.4); /* Ensures readability over moving orbs */
+    }
+
+    .t-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      color: var(--beige);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .t-script {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 600;
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      color: var(--pink-baby);
+      display: block;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .t-body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--beige-muted);
+    }
+
+    .t-tag {
+      font-family: 'Roboto Mono', monospace;
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--beige);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* BACKGROUND & LAYOUT */
+    #sky {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(145deg, var(--purple-base), var(--purple-mid));
+    }
+
+    /* SVG Grain Overlay */
+    #sky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+      opacity: 0.7;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    /* Soft floating gradient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      animation: float-cloud infinite ease-in-out;
+      z-index: -1;
+    }
+    
+    .orb-pink {
+      background: var(--pink-baby);
+      width: 40vw; height: 40vw; top: 10%; left: -10%; 
+      animation-duration: 18s; opacity: 0.35;
+    }
+    .orb-beige {
+      background: var(--beige);
+      width: 35vw; height: 35vw; top: 40%; right: -5%; 
+      animation-duration: 22s; opacity: 0.15;
+    }
+    .orb-purple {
+      background: #734F8C;
+      width: 50vw; height: 40vw; bottom: 10%; left: 20%; 
+      animation-duration: 25s; opacity: 0.4;
+    }
+
+    #content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+    }
+
+    .section-padding {
+      padding: 120px 0;
+    }
+
+    /* Frosted Glass Panels */
+    .glass-panel {
+      background: var(--glass-panel);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 64px 72px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* GLARE ON LOAD */
+    #glare {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--purple-base);
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    #glare-ray {
+      position: absolute;
+      width: 250vw;
+      height: 250vh;
+      background: radial-gradient(circle, rgba(244,239,230,0.8) 0%, rgba(244,239,230,0) 60%);
+      top: -100%;
+      left: -100%;
+      transform: translate(-50%, -50%);
+      animation: glare-sweep 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
+
+    /* NAV MENU */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(20, 12, 30, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--beige-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-baby);
+    }
+
+    /* HERO */
+    .hero {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      opacity: 0;
+      animation: fadeInDown 0.8s ease forwards 0.3s;
+    }
+
+    .hero-roles {
+      font-size: 1.1rem;
+      margin-top: 16px;
+      min-height: 1.5em;
+      color: var(--beige);
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      color: var(--beige-muted);
+      margin-top: 24px;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.2s;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      margin-top: 32px;
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--beige);
+      padding: 12px 32px;
+      border-radius: 100px;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    /* SPLIT TEXT & REVEALS */
+    .word {
+      display: inline-block;
+    }
+
+    .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      transition-delay: calc(var(--i) * 30ms);
+    }
+    
+    .char.space {
+      width: 0.3em;
+    }
+
+    .split-text.in-view .char {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-child {
+      transition-delay: calc(var(--i) * 80ms);
+    }
+
+    /* ABOUT */
+    .role-pills {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .role-pill {
+      background: rgba(244, 239, 230, 0.05);
+      border: 1px solid var(--glass-border);
+      padding: 8px 20px;
+      border-radius: 100px;
+    }
+
+    /* LINKS */
+    .link-slide {
+      display: inline-block;
+      margin-top: 32px;
+      color: var(--pink-baby);
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    .link-slide::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--pink-baby);
+      transition: width 0.3s ease;
+    }
+
+    /* KITCHEN */
+    .ingredient-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .ingredient-tag {
+      background: rgba(244, 239, 230, 0.08);
+      border: 1px solid var(--glass-border);
+      padding: 6px 16px;
+      border-radius: 100px;
+      color: var(--beige);
+    }
+
+    /* MY WORLD (SOCIALS) */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    .social-card {
+      background: var(--glass-panel);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 24px;
+      padding: 48px 40px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--glass-border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.35s ease;
+    }
+
+    .social-bar-insta {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--purple-mid), var(--pink-baby));
+    }
+
+    .social-bar-yt {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--pink-baby), var(--beige));
+    }
+
+    .social-handle {
+      color: var(--pink-baby);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .social-desc {
+      margin-bottom: 32px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: rgba(20, 12, 30, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--glass-border);
+      padding: 80px 0 48px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 32px 0 40px;
+    }
+
+    .footer-btn {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: var(--beige);
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: var(--glass-border);
+      max-width: 120px;
+      margin: 0 auto 32px;
+    }
+
+    .footer-copy {
+      color: var(--beige-muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes glare-sweep {
+      0% { top: 0; left: 0; opacity: 0; }
+      40% { opacity: 1; }
+      100% { top: 100%; left: 100%; opacity: 0; }
+    }
+
+    @keyframes float-cloud {
+      0% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(20px) translateY(-15px); }
+      100% { transform: translateX(0) translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* HOVER MEDIA QUERY */
+    @media (hover: hover) {
+      .btn-cta:hover, .footer-btn:hover {
+        background: var(--beige);
+        color: var(--purple-base);
+        border-color: var(--beige);
+      }
+      .link-slide:hover::after {
+        width: 100%;
+      }
+      .social-card:hover {
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      .glass-panel {
+        padding: 40px 24px;
+        border-radius: 18px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+      .social-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .orb {
+        filter: blur(50px) !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section-padding {
+        padding: 80px 0;
+      }
+    }
+
+    /* REDUCED MOTION */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .orb { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GRAINY SKY BACKGROUND & COLOR ORBS -->
+  <div id="sky">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-beige"></div>
+    <div class="orb orb-purple"></div>
+  </div>
+
+  <!-- GLARE OVERLAY -->
+  <div id="glare">
+    <div id="glare-ray"></div>
+  </div>
+
+  <!-- CONTENT CONTAINER -->
+  <div id="content">
+    
+    <!-- NAV MENU -->
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#dance">Dance</a></li>
+        <li><a href="#art">Art</a></li>
+        <li><a href="#kitchen">Kitchen</a></li>
+        <li><a href="#socials">Socials</a></li>
+      </ul>
+    </nav>
+
+    <!-- SECTION: HERO -->
+    <section class="hero" id="hero">
+      <div class="container" style="display: flex; flex-direction: column; align-items: center;">
+        <span class="t-script hero-eyebrow">welcome to my world</span>
+        <h1 class="t-hero split-text">NEHA R SHAMEESH</h1>
+        <div class="t-body hero-roles"><span id="typer"></span></div>
+        <div class="t-body hero-tagline">One life — learn, love and enjoy</div>
+        <a href="#about" class="btn-cta">Explore &rarr;</a>
+      </div>
+    </section>
+
+    <!-- SECTION: MEET THE ARTIST -->
+    <section class="section-padding" id="about">
+      <div class="container">
+        <div class="glass-panel reveal">
+          <span class="t-script">about</span>
+          <h2 class="t-h2 split-text">Meet the Artist</h2>
+          <p class="t-body" style="max-width: 600px;">
+            Neha R Shameesh moves, creates, and cooks with equal parts intention and joy — three crafts, one vision.
+          </p>
+          <div class="role-pills">
+            <div class="t-tag role-pill reveal reveal-child" style="--i:0">DANCER</div>
+            <div class="t-tag role-pill reveal reveal-child" style="--i:1.5">ARTIST</div>
+            <div class="t-tag role-pill reveal reveal-child" style="--i:3">CHEF</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: THE DANCE -->
+    <section class="section-padding" id="dance">
+      <div class="container">
+        <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
+          <span class="t-script">movement</span>
+          <h2 class="t-h2 split-text">Feel the Rhythm</h2>
+          <p class="t-body">
+            Dance is her first language — fluid, expressive, and deeply personal. Every performance is a conversation without words.
+          </p>
+          <a href="https://youtube.com/@nehaniyarajinashameesh" target="_blank" rel="noopener noreferrer" class="link-slide">Watch on YouTube &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: THE ART -->
+    <section class="section-padding" id="art">
+      <div class="container">
+        <div class="glass-panel reveal">
+          <span class="t-script">canvas</span>
+          <h2 class="t-h2 split-text">The Art of Expression</h2>
+          <p class="t-body" style="max-width: 600px;">
+            Every brushstroke captures an emotion, a memory, or a fleeting moment in time. The canvas is a safe space to explore color and imagination.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: THE KITCHEN -->
+    <section class="section-padding" id="kitchen">
+      <div class="container">
+        <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
+          <span class="t-script">recipes</span>
+          <h2 class="t-h2 split-text">Cook with Love</h2>
+          <p class="t-body">In Neha's kitchen, every dish is a story woven with warmth and spice.</p>
+          
+          <div class="ingredient-tags">
+            <span class="t-tag ingredient-tag reveal reveal-child" style="--i:0">cinnamon</span>
+            <span class="t-tag ingredient-tag reveal reveal-child" style="--i:1">lavender</span>
+            <span class="t-tag ingredient-tag reveal reveal-child" style="--i:2">cardamom</span>
+            <span class="t-tag ingredient-tag reveal reveal-child" style="--i:3">saffron</span>
+            <span class="t-tag ingredient-tag reveal reveal-child" style="--i:4">rose</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: MY WORLD -->
+    <section class="section-padding" id="socials">
+      <div class="container">
+        <div class="reveal" style="text-align: center;">
+          <span class="t-script">follow along</span>
+          <h2 class="t-h2 split-text">My World</h2>
+        </div>
+        
+        <div class="social-grid">
+          <div class="social-card reveal reveal-child" style="--i:0">
+            <div class="social-bar-insta"></div>
+            <span class="t-tag social-handle">@_neha__neghu</span>
+            <p class="t-body social-desc">Daily moments, art and life</p>
+            <a href="https://www.instagram.com/_neha__neghu" target="_blank" rel="noopener noreferrer" class="link-slide" style="margin-top: 0;">Visit Instagram</a>
+          </div>
+
+          <div class="social-card reveal reveal-child" style="--i:1">
+            <div class="social-bar-yt"></div>
+            <span class="t-tag social-handle">NEHA AND NIYA</span>
+            <p class="t-body social-desc">Dance, art, and everything in between</p>
+            <a href="https://youtube.com/@nehaniyarajinashameesh" target="_blank" rel="noopener noreferrer" class="link-slide" style="margin-top: 0;">Visit YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container reveal">
+        <h2 class="t-h2">Let's Create</h2>
+        <p class="t-body">One life — learn, love and enjoy</p>
+        
+        <div class="footer-links">
+          <a href="https://www.instagram.com/_neha__neghu" target="_blank" rel="noopener noreferrer" class="footer-btn">Instagram</a>
+          <a href="https://youtube.com/@nehaniyarajinashameesh" target="_blank" rel="noopener noreferrer" class="footer-btn">YouTube</a>
+        </div>
+        
+        <div class="footer-divider"></div>
+        <p class="t-tag footer-copy">&copy; 2026 Neha R Shameesh</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // 1. Glare Effect Clean Up
+      setTimeout(() => {
+        const glare = document.getElementById('glare');
+        if (glare) {
+          glare.style.opacity = '0';
+          setTimeout(() => {
+            glare.style.display = 'none';
+          }, 600);
+        }
+      }, 1400);
+
+      // 2. Parallax Sky
+      window.addEventListener('scroll', () => {
+        document.documentElement.style.setProperty('--sy', window.scrollY + 'px');
+      }, { passive: true });
+
+      // 3. Split Text Setup (Wrapped by word for proper line breaking)
+      document.querySelectorAll('.split-text').forEach(el => {
+        const words = el.textContent.split(' ');
+        el.textContent = '';
+        let index = 0;
+        
+        words.forEach((word, wIdx) => {
+          const wordSpan = document.createElement('span');
+          wordSpan.className = 'word';
+          
+          for (let char of word) {
+            const span = document.createElement('span');
+            span.className = 'char';
+            span.innerHTML = char;
+            span.style.setProperty('--i', index++);
+            wordSpan.appendChild(span);
+          }
+          
+          el.appendChild(wordSpan);
+          
+          if (wIdx < words.length - 1) {
+            const space = document.createElement('span');
+            space.className = 'char space';
+            space.innerHTML = '&nbsp;';
+            space.style.setProperty('--i', index++);
+            el.appendChild(space);
+          }
+        });
+      });
+
+      // 4. Intersection Observer for Reveals
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible', 'in-view');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal, .split-text').forEach(el => {
+        observer.observe(el);
+      });
+
+      // 5. Typewriter Effect
+      const typerText = "Dancer · Artist · Chef";
+      const typerEl = document.getElementById('typer');
+      let isDeleting = false;
+      let charIndex = 0;
+
+      function typeLoop() {
+        if (!typerEl) return;
+        
+        if (!isDeleting && charIndex < typerText.length) {
+          typerEl.textContent += typerText.charAt(charIndex);
+          charIndex++;
+          setTimeout(typeLoop, 80);
+        } 
+        else if (!isDeleting && charIndex === typerText.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 2000);
+        } 
+        else if (isDeleting && charIndex > 0) {
+          typerEl.textContent = typerText.substring(0, charIndex - 1);
+          charIndex--;
+          setTimeout(typeLoop, 40);
+        } 
+        else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          setTimeout(typeLoop, 1000);
+        }
+      }
+      
+      setTimeout(typeLoop, 800);
+    });
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
